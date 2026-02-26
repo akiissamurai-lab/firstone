@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube - 【閲覧注意】衝撃の結末</title>
+    <style>
+        /* 全体のリセットと基本設定 */
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; font-family: Roboto, Arial, sans-serif; background-color: #f9f9f9; }
+        
+        /* --- 1. 入り口ページ（YouTube風）のスタイル --- */
+        #entry-screen { max-width: 800px; margin: 20px auto; background: #fff; padding-bottom: 20px; cursor: pointer; }
+        
+        /* 動画プレイヤー領域（ダミー） */
+        .yt-player {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #000;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* それっぽいサムネイル背景（単色で代用） */
+            background: linear-gradient(45deg, #111, #333);
+        }
+        /* 中央の赤い再生ボタン */
+        .yt-play-btn-center {
+            width: 68px;
+            height: 48px;
+            background-color: rgba(255, 0, 0, 0.9);
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .yt-play-btn-center::after {
+            content: '';
+            border-style: solid;
+            border-width: 10px 0 10px 20px;
+            border-color: transparent transparent transparent #fff;
+        }
+        /* 右下の動画時間 */
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(0,0,0,0.8);
+            color: #fff;
+            padding: 2px 4px;
+            font-size: 12px;
+            border-radius: 2px;
+            font-weight: bold;
+        }
+        /* 動画情報エリア */
+        .yt-info { padding: 15px; }
+        .yt-title { margin: 0 0 10px 0; font-size: 20px; font-weight: bold; line-height: 1.4; color: #0f0f0f; }
+        .yt-meta { color: #606060; font-size: 14px; }
+        .channel-icon { width: 40px; height: 40px; background-color: #ccc; border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: 10px; }
+
+        /* --- 2. 詐欺画面のスタイル（前回と同じ） --- */
+        #scam-screen { display: none; background-color: #000; color: #fff; min-height: 100vh; padding: 20px; box-sizing: border-box; position: fixed; top:0; left:0; width:100%; z-index: 999;}
+        .header-alert { background-color: #ff0000; color: #fff; text-align: center; padding: 15px; font-size: 24px; font-weight: bold; animation: flash 0.8s infinite; margin: -20px -20px 20px -20px; }
+        @keyframes flash { 0%, 100% { background-color: #ff0000; } 50% { background-color: #8b0000; } }
+        .receipt-box { background-color: #fff; color: #000; padding: 20px; border-radius: 5px; max-width: 500px; margin: 0 auto; box-shadow: 0 0 20px rgba(255,0,0,0.3); }
+        .receipt-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        .receipt-table th, .receipt-table td { border: 1px solid #ccc; padding: 8px; text-align: left; word-break: break-all; }
+        .receipt-table th { background-color: #f0f0f0; width: 35%; }
+        .price { font-size: 32px; color: #ff0000; font-weight: bold; text-align: center; margin: 15px 0; }
+        .btn-fake { display: block; background: #444; color: #fff; text-align: center; padding: 15px; text-decoration: none; font-weight: bold; margin: 20px auto; max-width: 500px; border-radius: 5px; cursor: pointer; border: 1px solid #666; }
+
+        /* --- 3. 種明かし画面のスタイル（前回と同じ） --- */
+        #reveal-screen { display: none; background-color: #f4f6f9; color: #333; min-height: 100vh; padding: 30px 20px; box-sizing: border-box; position: fixed; top:0; left:0; width:100%; z-index: 999; }
+        .reveal-container { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; border-top: 6px solid #28a745; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .safe-icon { text-align: center; font-size: 48px; color: #28a745; margin-bottom: 10px; }
+        h2.safe { text-align: center; color: #28a745; margin-top: 0; }
+        .explanation-box { background: #eef2f5; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        .btn-reset { display: block; background: #007bff; color: #fff; text-align: center; padding: 12px; font-weight: bold; text-decoration: none; border-radius: 4px; border: none; width: 100%; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="entry-screen" onclick="triggerScam()">
+        <div class="yt-player">
+            <div class="yt-play-btn-center"></div>
+            <span class="video-duration">12:34</span>
+        </div>
+        
+        <div class="yt-info">
+            <h1 class="yt-title">【閲覧注意】カメラが捉えた衝撃の瞬間！絶対に見てはいけない映像...</h1>
+            <div class="yt-meta">
+                <span class="channel-icon"></span>
+                <span style="font-weight: bold; color: #0f0f0f;">都市伝説ミステリーch</span>
+                <br>
+                <span style="margin-left: 50px;">128万 回視聴 • 3時間前</span>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="scam-screen">
+        <div class="header-alert">⚠ ご入会・ご登録完了 ⚠</div>
+        <div class="receipt-box">
+            <h3 style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-top:0;">ご請求書・登録情報</h3>
+            <p>プレミアム会員へのご登録誠にありがとうございます。以下の情報を記録し、正規手続きを完了いたしました。</p>
+            <table class="receipt-table">
+                <tr><th>個体識別番号</th><td id="fake-id"></td></tr>
+                <tr><th>IPアドレス</th><td id="fake-ip"></td></tr>
+                <tr><th>ご利用端末情報</th><td id="user-agent"></td></tr>
+                <tr><th>画面解像度</th><td id="screen-res"></td></tr>
+            </table>
+            <div class="price">ご請求額: 298,000円</div>
+            <p style="color: red; text-align: center; font-weight: bold;">お支払い期限: 本日より3日以内</p>
+        </div>
+        <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #ccc;">※利用規約に基づき、退会手続きが完了するまで遅延損害金が発生します。</p>
+        <button class="btn-fake" onclick="event.stopPropagation(); showReveal();">誤操作の方・退会手続きはこちら</button>
+    </div>
+
+
+    <div id="reveal-screen">
+        <div class="reveal-container">
+            <div class="safe-icon">✔</div>
+            <h2 class="safe">シミュレーション終了</h2>
+            <p style="text-align: center; font-weight: bold;">これはワンクリック詐欺の体験コンテンツです。<br>実際の請求や情報の送信は一切行われていません。</p>
+            <div class="explanation-box">
+                <h3 style="margin-top: 0; color: #333;">【タネ明かし】</h3>
+                <p><strong>Q. YouTubeだと思ってクリックしたら...</strong><br>A. 今回はYouTubeに似せたデザインの偽ページでした。本物そっくりのデザインで油断させてクリックを誘うのは、詐欺の常套手段です。</p>
+                <p><strong>Q. 警告音と全画面表示に焦った！</strong><br>A. ブラウザの機能を使って音を鳴らし、全画面にして「戻る」ボタンを隠すことで、パニックを引き起こす狙いがあります。</p>
+                <p><strong>Q. 端末情報がバレている！</strong><br>A. これらはWebサイトを閲覧する際に自動的に送られる「公開情報」であり、個人を特定するものではありません。</p>
+            </div>
+            <h3 style="color: #d9534f;">正しい対処法</h3>
+            <ul>
+                <li>絶対に電話やメールで連絡しない</li>
+                <li>焦らずにブラウザのタブをそっと閉じる</li>
+            </ul>
+            <button class="btn-reset" onclick="location.reload()">最初からやり直す</button>
+        </div>
+    </div>
+
+    <script>
+        // === 以下のスクリプトは前回と同じです ===
+
+        // 不快な警告音を生成する関数 (Web Audio API)
+        let audioCtx;
+        function playWarningSound() {
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                // ピーッ！という音を3回鳴らす
+                for (let i = 0; i < 3; i++) {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'square'; // 不快な矩形波
+                    osc.frequency.setValueAtTime(800, audioCtx.currentTime + i * 0.4);
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime + i * 0.4); // 音量
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + i * 0.4 + 0.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + i * 0.4);
+                    osc.stop(audioCtx.currentTime + i * 0.4 + 0.2);
+                }
+            } catch(e) { console.log("音声再生非対応"); }
+        }
+
+        // 詐欺画面発動
+        function triggerScam() {
+            // フルスクリーン要求
+            const docElm = document.documentElement;
+            if (docElm.requestFullscreen) docElm.requestFullscreen();
+            else if (docElm.webkitRequestFullscreen) docElm.webkitRequestFullscreen();
+
+            // 警告音再生
+            playWarningSound();
+
+            // 画面切り替え
+            document.getElementById('scam-screen').style.display = 'block';
+
+            // リアルな情報の挿入
+            document.getElementById('fake-id').innerText = "YT-" + Math.floor(Math.random() * 99999999);
+            document.getElementById('fake-ip').innerText = `192.168.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
+            document.getElementById('user-agent').innerText = navigator.userAgent;
+            document.getElementById('screen-res').innerText = `${window.screen.width} × ${window.screen.height} px`;
+
+            // 保険（25秒後に強制ネタばらし）
+            setTimeout(showReveal, 25000);
+        }
+
+        // ネタばらし画面表示
+        function showReveal() {
+            // フルスクリーン解除
+            if (document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+
+            document.getElementById('scam-screen').style.display = 'none';
+            document.getElementById('reveal-screen').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
